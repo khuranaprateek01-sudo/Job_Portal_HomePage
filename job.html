@@ -6,42 +6,53 @@
 
     <style>
         body{
-            font-family: Arial;
-            background-color: #ddd;
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
             margin:0;
         }
 
         header{
-            background-color:purple;
+            background-color: purple;
             color:white;
-            padding:20px;
+            padding:22px;
             text-align:center;
+            letter-spacing: 1px;
         }
 
         nav{
             background-color:white;
-            padding:10px;
+            padding:12px;
             text-align:center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.08);
         }
 
         nav a{
-            margin:10px;
+            margin:12px;
             text-decoration:none;
             color:purple;
             font-weight:bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover{
+            color:orange;
         }
 
         .search-box{
             background-color:white;
-            padding:20px;
-            margin:20px;
+            padding:22px;
+            margin:25px auto;
             border-radius:10px;
             text-align:center;
+            width:85%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
         }
 
         input, select, button{
             padding:10px;
-            margin:5px;
+            margin:6px;
+            border-radius:5px;
+            border:1px solid #ccc;
         }
 
         button{
@@ -49,27 +60,41 @@
             color:white;
             border:none;
             cursor:pointer;
+            transition: 0.3s;
+            font-weight:bold;
+        }
+
+        button:hover{
+            background-color:#e69500;
+            transform: scale(1.05);
         }
 
         section{
-            margin:20px;
+            margin:25px;
+            text-align:center;
         }
 
         article{
             background-color:white;
             padding:15px;
-            margin:10px;
+            margin:12px;
             border-radius:10px;
             display:inline-block;
             width:200px;
             text-align:center;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        article:hover{
+            transform: translateY(-5px);
         }
 
         .company-img{
             width:80px;
             height:80px;
             border-radius:50%;
-            background-color:white;
+            object-fit:cover;
             margin-bottom:10px;
         }
 
@@ -77,7 +102,8 @@
             background-color:purple;
             color:white;
             text-align:center;
-            padding:10px;
+            padding:12px;
+            margin-top:25px;
         }
     </style>
 </head>
@@ -110,7 +136,7 @@
 </div>
 
 <section>
-    <h2 style="text-align:center;">Top Domains Hiring Now</h2>
+    <h2>Top Domains Hiring Now</h2>
 
     <article>
         <img src="Microsoft warns of compatibility issues with new….jfif" class="company-img">
@@ -144,7 +170,7 @@
 </section>
 
 <section>
-    <h2 style="text-align:center;">Featured Companies Actively Hiring</h2>
+    <h2>Featured Companies Actively Hiring</h2>
 
     <article>
         <img src="Rian Partners Reliance Animation_ Strategic MoU….jfif" class="company-img">
@@ -175,18 +201,18 @@
     </article>
 
     <article>
-    <img src="Free download Infosys logo.jfif" class="company-img">
-    <h3>Infosys</h3>
-    <p>IT Services Company</p>
-    <button>View Jobs</button>
-</article>
+        <img src="Free download Infosys logo.jfif" class="company-img">
+        <h3>Infosys</h3>
+        <p>IT Services Company</p>
+        <button>View Jobs</button>
+    </article>
 
 </section>
 
 <section>
-    <h2 style="text-align:center;">Register Now</h2>
+    <h2>Register Now</h2>
 
-    <form style="text-align:center;">
+    <form>
         <input type="text" placeholder="Full Name"><br><br>
         <input type="email" placeholder="Email"><br><br>
         <input type="password" placeholder="Password"><br><br>
