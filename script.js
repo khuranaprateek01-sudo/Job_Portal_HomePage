@@ -1,57 +1,66 @@
-const addJobBtn = document.getElementById("addJobBtn");
-const jobContainer = document.getElementById("jobContainer");
-const jobCount = document.getElementById("jobCount");
+let addBtn = document.querySelector("#addJobBtn");
 
-function updateJobCount() {
-    const totalJobs = document.querySelectorAll(".job-card").length;
-    jobCount.innerText = totalJobs;
+let title = document.querySelector("#jobTitle");
+let company = document.querySelector("#companyName");
+
+let container = document.querySelector("#jobContainer");
+let jobCount = document.querySelector("#jobCount");
+
+
+function updateCount(){
+    jobCount.innerText = document.querySelectorAll(".job-card").length;
 }
 
-addJobBtn.addEventListener("click", function () {
 
-    const title = document.getElementById("jobTitle").value.trim();
-    const company = document.getElementById("companyName").value.trim();
+addBtn.addEventListener("click", function(){
 
-    if (title === "" || company === "") {
-        alert("Please fill all fields!");
+    if(title.value=="" || company.value==""){
+        alert("Fill all fields");
         return;
     }
 
-    const jobCard = document.createElement("div");
-    jobCard.classList.add("job-card");
-    jobCard.style.background = "white";
-    jobCard.style.padding = "15px";
-    jobCard.style.margin = "10px";
-    jobCard.style.borderRadius = "10px";
-    jobCard.style.display = "inline-block";
-    jobCard.style.width = "200px";
-    jobCard.style.boxShadow = "0 3px 8px rgba(0,0,0,0.08)";
-    jobCard.style.transition = "0.3s";
+    let div = document.createElement("div");
+    div.className = "job-card";
 
-    jobCard.innerHTML = `
-        <h3>${title}</h3>
-        <p>${company}</p>
-        <button class="applyBtn">Apply</button>
-        <button class="deleteBtn" style="background:red;">Delete</button>
-    `;
+    let h3 = document.createElement("h3");
+    h3.innerText = title.value;
 
-    const applyBtn = jobCard.querySelector(".applyBtn");
-    applyBtn.addEventListener("click", function () {
-        applyBtn.innerText = "Applied";
-        applyBtn.disabled = true;
-        applyBtn.style.background = "green";
-    });
+    let p = document.createElement("p");
+    p.innerText = "Company: " + company.value;
 
-    const deleteBtn = jobCard.querySelector(".deleteBtn");
-    deleteBtn.addEventListener("click", function () {
-        jobCard.remove();
-        updateJobCount();
-    });
+    let applyBtn = document.createElement("button");
+    applyBtn.innerText = "Apply Now";
+    applyBtn.className = "apply-btn";
 
-    jobContainer.appendChild(jobCard);
+    let deleteBtn = document.createElement("button");
+    deleteBtn.innerText = "Delete";
+    deleteBtn.className = "delete-btn";
 
-    updateJobCount();
+    div.appendChild(h3);
+    div.appendChild(p);
+    div.appendChild(applyBtn);
+    div.appendChild(deleteBtn);
 
-    document.getElementById("jobTitle").value = "";
-    document.getElementById("companyName").value = "";
+    container.appendChild(div);
+
+    title.value = "";
+    company.value = "";
+
+    updateCount();
 });
+
+
+document.addEventListener("click", function(e){
+
+    if(e.target.className == "apply-btn"){
+        e.target.innerText = "Applied";
+    }
+
+    if(e.target.className == "delete-btn"){
+        e.target.parentElement.remove();
+        updateCount();
+    }
+
+});
+
+updateCount();
