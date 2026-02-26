@@ -1,26 +1,23 @@
 let addBtn = document.querySelector("#addJobBtn");
-
 let title = document.querySelector("#jobTitle");
 let company = document.querySelector("#companyName");
-
 let container = document.querySelector("#jobContainer");
 let jobCount = document.querySelector("#jobCount");
-
+let searchInput = document.querySelector("#searchJob");
 
 function updateCount(){
     jobCount.innerText = document.querySelectorAll(".job-card").length;
 }
 
-
 addBtn.addEventListener("click", function(){
 
-    if(title.value=="" || company.value==""){
+    if(title.value.trim() === "" || company.value.trim() === ""){
         alert("Fill all fields");
         return;
     }
 
     let div = document.createElement("div");
-    div.className = "job-card";
+    div.classList.add("job-card");
 
     let h3 = document.createElement("h3");
     h3.innerText = title.value;
@@ -30,11 +27,11 @@ addBtn.addEventListener("click", function(){
 
     let applyBtn = document.createElement("button");
     applyBtn.innerText = "Apply Now";
-    applyBtn.className = "apply-btn";
+    applyBtn.classList.add("apply-btn");
 
     let deleteBtn = document.createElement("button");
     deleteBtn.innerText = "Delete";
-    deleteBtn.className = "delete-btn";
+    deleteBtn.classList.add("delete-btn");
 
     div.appendChild(h3);
     div.appendChild(p);
@@ -49,17 +46,38 @@ addBtn.addEventListener("click", function(){
     updateCount();
 });
 
-
 document.addEventListener("click", function(e){
 
-    if(e.target.className == "apply-btn"){
+    if(e.target.classList.contains("apply-btn")){
         e.target.innerText = "Applied";
+        e.target.disabled = true;
+        e.target.style.backgroundColor = "gray";
     }
 
-    if(e.target.className == "delete-btn"){
+    if(e.target.classList.contains("delete-btn")){
         e.target.parentElement.remove();
         updateCount();
     }
+
+});
+
+searchInput.addEventListener("input", function () {
+
+    let searchValue = searchInput.value.toLowerCase();
+    let allJobs = document.querySelectorAll(".job-card");
+
+    allJobs.forEach(function (job) {
+
+        let titleText = job.querySelector("h3").innerText.toLowerCase();
+        let companyText = job.querySelector("p").innerText.toLowerCase();
+
+        if (titleText.includes(searchValue) || companyText.includes(searchValue)) {
+            job.style.display = "block";
+        } else {
+            job.style.display = "none";
+        }
+
+    });
 
 });
 

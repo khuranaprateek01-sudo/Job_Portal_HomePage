@@ -38,16 +38,6 @@
             color:orange;
         }
 
-        .search-box{
-            background-color:white;
-            padding:22px;
-            margin:25px auto;
-            border-radius:10px;
-            text-align:center;
-            width:85%;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-        }
-
         input, select, button{
             padding:10px;
             margin:6px;
@@ -105,6 +95,29 @@
             padding:12px;
             margin-top:25px;
         }
+
+        #searchJob{
+            width:40%;
+            margin-top:15px;
+        }
+
+        #jobContainer{
+            background:white;
+            width:80%;
+            margin:20px auto;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 4px 10px rgba(0,0,0,0.08);
+            min-height:100px;
+        }
+
+        .job-card{
+            background:#f9f9f9;
+            padding:15px;
+            margin:10px 0;
+            border-radius:8px;
+            box-shadow:0 2px 6px rgba(0,0,0,0.1);
+        }
     </style>
 </head>
 
@@ -122,18 +135,6 @@
     <a href="#">Login</a>
     <a href="#">Register</a>
 </nav>
-
-<div class="search-box">
-    <input type="text" placeholder="Search Job Title">
-    <input type="text" placeholder="Location">
-    <select>
-        <option>Experience</option>
-        <option>Fresher</option>
-        <option>1-3 Years</option>
-        <option>3+ Years</option>
-    </select>
-    <button>Search Jobs</button>
-</div>
 
 <section>
     <h2>Top Domains Hiring Now</h2>
@@ -206,7 +207,6 @@
         <p>IT Services Company</p>
         <button>View Jobs</button>
     </article>
-
 </section>
 
 <section>
@@ -223,6 +223,8 @@
 <section>
     <h2>Available Jobs (<span id="jobCount">0</span>)</h2>
 
+    <input type="text" id="searchJob" placeholder="Search Added Jobs...">
+
     <div id="jobContainer"></div>
 
     <h3>Add New Job</h3>
@@ -231,12 +233,11 @@
     <button id="addJobBtn">Add Job</button>
 </section>
 
-
 <footer>
     <p>&copy; 2026 JobFinder | All Rights Reserved</p>
 </footer>
-<script src="script.js"></script>
 
+<script src="script.js"></script>
 
 </body>
 </html>
