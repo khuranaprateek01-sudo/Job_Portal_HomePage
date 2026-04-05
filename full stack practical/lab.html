@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Task Manager</title>
+</head>
+
+<body style="background-color: lightblue; text-align: center; font-family: Arial;">
+
+<h2 style="font-size:40px;">Task Manager</h2>
+
+<input type="text" id="taskName" placeholder="Enter Task Name"
+style="width:250px; height:40px; font-size:18px;">
+
+<select id="priority" style="width:180px; height:40px; font-size:18px;">
+<option value="enter priority" disabled selected>Select priority</option>
+<option value="Low">Low</option>
+<option value="Medium">Medium</option>
+<option value="High">High</option>
+</select>
+
+<button id="addTaskBtn" style="height:40px; font-size:18px; padding:5px 15px;">Add Task</button>
+
+<br><br>
+
+<button id="showAll" style="height:40px; font-size:18px; padding:5px 15px;">Show All</button>
+<button id="showCompleted" style="height:40px; font-size:18px; padding:5px 15px;">Completed</button>
+<button id="showPending" style="height:40px; font-size:18px; padding:5px 15px;">Pending</button>
+
+<br><br>
+
+<ul id="taskList" style="list-style: none; font-size:20px;"></ul>
+
+<script src="script.js"></script>
+
+</body>
+</html>

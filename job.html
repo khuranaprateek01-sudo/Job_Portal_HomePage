@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Job Portal</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin:0;
+        }
+
+        header{
+            background-color: purple;
+            color:white;
+            padding:22px;
+            text-align:center;
+            letter-spacing: 1px;
+        }
+
+        nav{
+            background-color:white;
+            padding:12px;
+            text-align:center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+        }
+
+        nav a{
+            margin:12px;
+            text-decoration:none;
+            color:purple;
+            font-weight:bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover{
+            color:orange;
+        }
+
+        input, select, button{
+            padding:10px;
+            margin:6px;
+            border-radius:5px;
+            border:1px solid #ccc;
+        }
+
+        button{
+            background-color:orange;
+            color:white;
+            border:none;
+            cursor:pointer;
+            transition: 0.3s;
+            font-weight:bold;
+        }
+
+        button:hover{
+            background-color:#e69500;
+            transform: scale(1.05);
+        }
+
+        section{
+            margin:25px;
+            text-align:center;
+        }
+
+        article{
+            background-color:white;
+            padding:15px;
+            margin:12px;
+            border-radius:10px;
+            display:inline-block;
+            width:200px;
+            text-align:center;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        article:hover{
+            transform: translateY(-5px);
+        }
+
+        .company-img{
+            width:80px;
+            height:80px;
+            border-radius:50%;
+            object-fit:cover;
+            margin-bottom:10px;
+        }
+
+        footer{
+            background-color:purple;
+            color:white;
+            text-align:center;
+            padding:12px;
+            margin-top:25px;
+        }
+
+        #searchJob{
+            width:40%;
+            margin-top:15px;
+        }
+
+        #jobContainer{
+            background:white;
+            width:80%;
+            margin:20px auto;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 4px 10px rgba(0,0,0,0.08);
+            min-height:100px;
+        }
+
+        .job-card{
+            background:#f9f9f9;
+            padding:15px;
+            margin:10px 0;
+            border-radius:8px;
+            box-shadow:0 2px 6px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>JobFinder</h1>
+    <p>Find your dream job now</p>
+</header>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#">Jobs</a>
+    <a href="#">Companies</a>
+    <a href="#">Login</a>
+    <a href="#">Register</a>
+</nav>
+
+<section>
+    <h2>Top Domains Hiring Now</h2>
+
+    <article>
+        <img src="Microsoft warns of compatibility issues with new….jfif" class="company-img">
+        <h3>MNCs</h3>
+        <p>2.1K+ Jobs</p>
+    </article>
+
+    <article>
+        <img src="8 Strategies For Running A Successful Online Business.jfif" class="company-img">
+        <h3>Product</h3>
+        <p>1.2K+ Jobs</p>
+    </article>
+
+    <article>
+        <img src="I Lived Like _i_Downton Abbey__i_ Aristocracy for….jfif" class="company-img">
+        <h3>Hospitality</h3>
+        <p>434 Jobs</p>
+    </article>
+
+    <article>
+        <img src="Hey there! Are you drowning in data and struggling….jfif" class="company-img">
+        <h3>Fintech</h3>
+        <p>140 Jobs</p>
+    </article>
+
+    <article>
+        <img src="Whether you're expanding your space, upgrading….jfif" class="company-img">
+        <h3>Banking</h3>
+        <p>99 Jobs</p>
+    </article>
+</section>
+
+<section>
+    <h2>Featured Companies Actively Hiring</h2>
+
+    <article>
+        <img src="Rian Partners Reliance Animation_ Strategic MoU….jfif" class="company-img">
+        <h3>Reliance</h3>
+        <p>Indian Multinational</p>
+        <button>View Jobs</button>
+    </article>
+
+    <article>
+        <img src="Free download Cogeco logo.jfif" class="company-img">
+        <h3>Coforge</h3>
+        <p>Digital Services</p>
+        <button>View Jobs</button>
+    </article>
+
+    <article>
+        <img src="These stickers are printed on durable, high….jfif" class="company-img">
+        <h3>Delloite</h3>
+        <p>Tech Consulting</p>
+        <button>View Jobs</button>
+    </article>
+
+    <article>
+        <img src="Empower BrandVoice_ Is Your Financial Plan Future….jfif" class="company-img">
+        <h3>Empower</h3>
+        <p>Finance Company</p>
+        <button>View Jobs</button>
+    </article>
+
+    <article>
+        <img src="Free download Infosys logo.jfif" class="company-img">
+        <h3>Infosys</h3>
+        <p>IT Services Company</p>
+        <button>View Jobs</button>
+    </article>
+</section>
+
+<section>
+    <h2>Register Now</h2>
+
+    <form>
+        <input type="text" placeholder="Full Name"><br><br>
+        <input type="email" placeholder="Email"><br><br>
+        <input type="password" placeholder="Password"><br><br>
+        <button>Create Account</button>
+    </form>
+</section>
+
+<section>
+    <h2>Available Jobs (<span id="jobCount">0</span>)</h2>
+
+    <input type="text" id="searchJob" placeholder="Search Added Jobs...">
+
+    <div id="jobContainer"></div>
+
+    <h3>Add New Job</h3>
+    <input type="text" id="jobTitle" placeholder="Job Title">
+    <input type="text" id="companyName" placeholder="Company Name">
+    <button id="addJobBtn">Add Job</button>
+</section>
+
+<footer>
+    <p>&copy; 2026 JobFinder | All Rights Reserved</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
