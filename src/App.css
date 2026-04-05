@@ -1,0 +1,113 @@
+body{
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    margin:0;
+}
+
+header{
+    background-color: purple;
+    color:white;
+    padding:22px;
+    text-align:center;
+    letter-spacing: 1px;
+}
+
+nav{
+    background-color:white;
+    padding:12px;
+    text-align:center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+}
+
+nav a{
+    margin:12px;
+    text-decoration:none;
+    color:purple;
+    font-weight:bold;
+    transition: 0.3s;
+}
+
+nav a:hover{
+    color:orange;
+}
+
+input, select, button{
+    padding:10px;
+    margin:6px;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+
+button{
+    background-color:orange;
+    color:white;
+    border:none;
+    cursor:pointer;
+    transition: 0.3s;
+    font-weight:bold;
+}
+
+button:hover{
+    background-color:#e69500;
+    transform: scale(1.05);
+}
+
+section{
+    margin:25px;
+    text-align:center;
+}
+
+article{
+    background-color:white;
+    padding:15px;
+    margin:12px;
+    border-radius:10px;
+    display:inline-block;
+    width:200px;
+    text-align:center;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+article:hover{
+    transform: translateY(-5px);
+}
+
+.company-img{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:10px;
+}
+
+footer{
+    background-color:purple;
+    color:white;
+    text-align:center;
+    padding:12px;
+    margin-top:25px;
+}
+
+#searchJob{
+    width:40%;
+    margin-top:15px;
+}
+
+#jobContainer{
+    background:white;
+    width:80%;
+    margin:20px auto;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+    min-height:100px;
+}
+
+.job-card{
+    background:#f9f9f9;
+    padding:15px;
+    margin:10px 0;
+    border-radius:8px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
